@@ -18,7 +18,7 @@ export const featuredWork = [
     links: [
       { label: "Amazon", href: "https://www.amazon.com/dp/044345244X", iconSrc: "images/logo-amazon.webp" },
       { label: "Elsevier", href: "https://shop.elsevier.com/books/knowledge-graphs-and-large-language-models/tiwari/978-0-443-45244-4", iconSrc: "images/logo-elsevier.webp" },
-      { label: "Walmart", href: "https://www.walmart.com/ip/Intelligent-Data-Centric-Systems-Semantic-Models-in-Iot-and-Ehealth-Applications-Paperback-9780323917735/602494500?classType=REGULAR", iconSrc: "images/logo-walmart.webp" }
+      { label: "Walmart", href: "https://www.walmart.com/ip/Intelligent-Data-Centric-Systems-Knowledge-Graphs-and-Large-Language-Models-Current-Approaches-Challenges-and-Future-Directions-Paperback-9780443452444/19371867283", iconSrc: "images/logo-walmart.webp" }
     ]
   },
   {
