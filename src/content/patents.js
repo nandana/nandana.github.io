@@ -128,15 +128,16 @@ export const patents = [
   },
   {
     title: "Semantically Parsed Knowledge Base Question Answering Generalization",
-    number: "US20240078443A1",
+    number: "US12792931B2",
     country: "US",
     inventors: "Srinivas Ravishankar, Dung Ngoc Thai, Ibrahim Abdelaziz, Pavan Kapanipathi Bangalore, Tahira Naseem, Achille Belly Fokoue-Nkoutche, Nandana Mihindukulasooriya",
     assignee: "International Business Machines Corporation",
     priority: "2022-09-07",
     filed: "2022-09-07",
-    published: "2024-03-07",
+    granted: "2026-11-10",
+    published: "2026-11-10",
     summary: "Computer processors improve knowledge base question answering model convergence and prediction performance by generalizing the model based on transfer learning. The approach separates semantic parsing from knowledge base interaction, enabling zero-shot transfer across different knowledge graphs and improved performance in low-resource settings.",
-    href: "https://patents.google.com/patent/US20240078443A1/en"
+    href: "https://patents.google.com/patent/US12792931B2/en"
   },
   {
     title: "Permutation Invariance for Representing Linearized Tabular Data",
@@ -201,5 +202,17 @@ export const patents = [
     published: "2025-10-07",
     summary: "Using a trained keyphrase generation model, a set of keyphrases corresponding to an input document is generated and scored according to similarity between each keyphrase and the document. A diversity balancing function adjusts the scores to avoid redundant phrases and produce a more useful set of keyphrases for document analysis and classification.",
     href: "https://patents.google.com/patent/US12436988B2/en"
+  },
+  {
+    title: "Context Augmentation for Semantic Enrichment in Large Language Model (LLM) Based Column Name Expansion",
+    number: "US20260387098A1",
+    country: "US",
+    inventors: "Sola Shirai, Md Faisal Mahbub Chowdhury, Nandana Sampath Mihindukulasooriya, Neerju Gupta, Horst Cornelius Samulowitz, Sugato Bagchi, Michal Kapitonow",
+    assignee: "International Business Machines Corporation",
+    priority: "2025-05-28",
+    filed: "2025-05-28",
+    published: "2026-12-03",
+    summary: "A method for expanding abbreviated database column names using a large language model. Column names are split into their component parts, the model proposes candidate expansions for those parts using additional table context, the candidates are refined, and the model then produces expansions of the full column names from the refined candidates.",
+    href: "https://patents.google.com/patent/US20260387098A1/en"
   }
 ];

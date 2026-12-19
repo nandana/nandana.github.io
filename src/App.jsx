@@ -178,7 +178,7 @@ function App() {
         </a>
         <nav className={`primary-nav ${menuOpen ? "is-open" : ""}`} aria-label="Primary navigation">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+            <a key={item.href} href={item.href} onClick={() => { expandSection(item.href.slice(1)); setMenuOpen(false); }}>
               {item.label}
             </a>
           ))}
@@ -242,6 +242,12 @@ function App() {
       </footer>
     </>
   );
+}
+
+function expandSection(id) {
+  document
+    .querySelectorAll(`#${CSS.escape(id)} .publication-details-toggle[aria-expanded="false"]`)
+    .forEach((button) => button.click());
 }
 
 function Hero() {
