@@ -456,16 +456,35 @@ function FeaturedWork({ items }) {
                   // Wrapped cards float the image inside a block, so the text flows around it.
                   return item.imageWrap && figure ? <div className="featured-card-wrap">{figure}{paragraphs}</div> : <>{figure}{paragraphs}</>;
                 })()}
-                {(item.links ?? (item.link ? [item.link] : [])).filter((link) => link?.href).map((link) => {
-                  const external = /^https?:/.test(link.href);
-                  return (
-                    <a className="featured-card-link" key={link.href} href={link.href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
-                      {link.iconSrc ? <img className="featured-card-link-icon featured-card-link-image" src={link.iconSrc} alt="" width="16" height="16" loading="lazy" /> : link.icon ? <i className={`${link.icon} featured-card-link-icon`} aria-hidden="true" /> : null}
+                {(() => {
+                  const links = (item.links ?? (item.link ? [item.link] : [])).filter((link) => link?.href);
+                  const linkProps = (link) => (/^https?:/.test(link.href) ? { target: "_blank", rel: "noreferrer" } : {});
+                  const iconFor = (link, className) => link.iconSrc
+                    ? <img className={`${className} featured-card-link-image`} src={link.iconSrc} alt="" width="16" height="16" loading="lazy" />
+                    : link.icon ? <i className={`${link.icon} ${className}`} aria-hidden="true" /> : null;
+                  // With a linksLabel, links show as a row of logos under one label, e.g. "Get it on" Amazon | Elsevier | Walmart.
+                  if (item.linksLabel && links.length) {
+                    return (
+                      <div className="featured-card-logo-links">
+                        <span className="featured-card-logo-links-label">{item.linksLabel}</span>
+                        <div className="featured-card-logo-links-row">
+                          {links.map((link) => (
+                            <a className="featured-card-logo-link" key={link.href} href={link.href} title={link.label} aria-label={link.label} {...linkProps(link)}>
+                              {iconFor(link, "featured-card-logo-icon") ?? <span>{link.label}</span>}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  }
+                  return links.map((link) => (
+                    <a className="featured-card-link" key={link.href} href={link.href} {...linkProps(link)}>
+                      {iconFor(link, "featured-card-link-icon")}
                       <span>{link.label}</span>
                       <span aria-hidden="true">→</span>
                     </a>
-                  );
-                })}
+                  ));
+                })()}
               </article>
             );
           })}

@@ -1,6 +1,8 @@
 // Featured Work carousel, shown below the introduction. Cards appear in this order.
 // Each card: title, optional image (path under public/, plus alt text), body, and one `link`
-// or a list of `links` ({ label, href, optional `icon` class or `iconSrc` image path }). Set `imageWrap: true` to float the image left with the text
+// or a list of `links` ({ label, href, optional `icon` class or `iconSrc` image path }).
+// With `linksLabel` (e.g. "Get it on"), links render as a row of logos under that label; label becomes the tooltip.
+// Set `imageWrap: true` to float the image left with the text
 // wrapping around it, instead of a full-width image above the text.
 // `body` is a string, or a list of strings for several paragraphs.
 // Leave `image` empty until the asset is ready; the card renders cleanly without it.
@@ -12,10 +14,11 @@ export const featuredWork = [
     imageWrap: true,
     imageAlt: "Book cover of Knowledge Graphs and Large Language Models: Current Approaches, Challenges, and Future Directions, edited by Sanju Tiwari, Sven Groppe, Jinghua Groppe, and Nandana Mihindukulasooriya, in the Intelligent Data-Centric Systems series from Academic Press.",
     body: "This book explores the integration of Large Language Models (LLMs) and Knowledge Graphs (KGs), highlighting how they complement and enhance each other. Through conceptual frameworks, integration techniques, and real-world case studies, it offers graduate students, researchers, and professionals practical insights into applications, challenges, ethical considerations, and future research directions.",
+    linksLabel: "Get it on",
     links: [
-      { label: "Get it on Amazon", href: "https://www.amazon.com/dp/044345244X", icon: "fa-brands fa-amazon" },
-      { label: "Get it from Elsevier", href: "https://shop.elsevier.com/books/knowledge-graphs-and-large-language-models/tiwari/978-0-443-45244-4", iconSrc: "images/logo-elsevier.webp" },
-      { label: "Get it at Walmart", href: "https://www.walmart.com/ip/Intelligent-Data-Centric-Systems-Semantic-Models-in-Iot-and-Ehealth-Applications-Paperback-9780323917735/602494500?classType=REGULAR", iconSrc: "images/logo-walmart.webp" }
+      { label: "Amazon", href: "https://www.amazon.com/dp/044345244X", iconSrc: "images/logo-amazon.webp" },
+      { label: "Elsevier", href: "https://shop.elsevier.com/books/knowledge-graphs-and-large-language-models/tiwari/978-0-443-45244-4", iconSrc: "images/logo-elsevier.webp" },
+      { label: "Walmart", href: "https://www.walmart.com/ip/Intelligent-Data-Centric-Systems-Semantic-Models-in-Iot-and-Ehealth-Applications-Paperback-9780323917735/602494500?classType=REGULAR", iconSrc: "images/logo-walmart.webp" }
     ]
   },
   {

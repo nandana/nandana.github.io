@@ -7,14 +7,18 @@ export const standardizationActivities = [
         period: "Jan 2019 - June 2023",
         affiliation: "IBM",
         website: "https://www.w3.org/groups/cg/kg-construct/",
-        deliverables: []
+        deliverables: [
+          { title: "Participants", url: "https://www.w3.org/groups/cg/kg-construct/participants/" }
+        ]
       },
       {
         name: "Dataset Exchange Working Group (DXWG)",
         period: "May 2017 - September 2018",
         affiliation: "Universidad Politécnica de Madrid",
         website: "https://www.w3.org/groups/wg/dx/",
-        deliverables: []
+        deliverables: [
+          { title: "Former Participants", url: "https://www.w3.org/groups/wg/dx/former-participants/" }
+        ]
       },
       {
         name: "Data on the Web Best Practices Working Group (DWBP WG)",
