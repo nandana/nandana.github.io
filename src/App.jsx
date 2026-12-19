@@ -435,7 +435,6 @@ function FeaturedWork({ items }) {
         <div className="featured-work-track" style={{ "--per-view": perView, "--index": index }}>
           {items.map((item, itemIndex) => {
             const hidden = itemIndex < index || itemIndex >= index + perView;
-            const external = /^https?:/.test(item.link?.href ?? "");
             return (
               <article
                 className="featured-card"
@@ -447,18 +446,26 @@ function FeaturedWork({ items }) {
                 inert={hidden || undefined}
               >
                 <h3>{item.title}</h3>
-                {item.image ? (
-                  <figure className="featured-card-figure">
-                    <img src={item.image} alt={item.imageAlt ?? ""} loading="lazy" decoding="async" />
-                  </figure>
-                ) : null}
-                {(Array.isArray(item.body) ? item.body : [item.body]).filter(Boolean).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {item.link?.href ? (
-                  <a className="featured-card-link" href={item.link.href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
-                    <span>{item.link.label}</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                ) : null}
+                {(() => {
+                  const figure = item.image ? (
+                    <figure className="featured-card-figure">
+                      <img src={item.image} alt={item.imageAlt ?? ""} loading="lazy" decoding="async" />
+                    </figure>
+                  ) : null;
+                  const paragraphs = (Array.isArray(item.body) ? item.body : [item.body]).filter(Boolean).map((paragraph) => <p key={paragraph}>{paragraph}</p>);
+                  // Wrapped cards float the image inside a block, so the text flows around it.
+                  return item.imageWrap && figure ? <div className="featured-card-wrap">{figure}{paragraphs}</div> : <>{figure}{paragraphs}</>;
+                })()}
+                {(item.links ?? (item.link ? [item.link] : [])).filter((link) => link?.href).map((link) => {
+                  const external = /^https?:/.test(link.href);
+                  return (
+                    <a className="featured-card-link" key={link.href} href={link.href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+                      {link.iconSrc ? <img className="featured-card-link-icon featured-card-link-image" src={link.iconSrc} alt="" width="16" height="16" loading="lazy" /> : link.icon ? <i className={`${link.icon} featured-card-link-icon`} aria-hidden="true" /> : null}
+                      <span>{link.label}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  );
+                })}
               </article>
             );
           })}

@@ -263,6 +263,14 @@
   --fa: "\f09b";
 }
 
+.fa-amazon {
+  --fa: "\f270";
+}
+
+.fa-cart-shopping {
+  --fa: "\f07a";
+}
+
 .fa-hugging-face {
   --fa: "\e869";
 }
@@ -315,6 +323,10 @@
 
 .ai-google-scholar::before {
   content: "\e9d4";
+}
+
+.ai-elsevier::before {
+  content: "\e961";
 }
 
 .ai-dblp::before {
@@ -2680,6 +2692,23 @@ a.hero-stat:hover dt {
   object-fit: contain;
 }
 
+.featured-card-wrap::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.featured-card-wrap .featured-card-figure {
+  float: left;
+  width: 42%;
+  aspect-ratio: auto;
+  margin: 4px 14px 6px 0;
+}
+
+.featured-card-wrap .featured-card-figure img {
+  height: auto;
+}
+
 .featured-card p {
   margin: 0;
   color: var(--body-copy);
@@ -2697,6 +2726,27 @@ a.hero-stat:hover dt {
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
+}
+
+.featured-card-link .featured-card-link-icon {
+  width: 1.25em;
+  font-size: 1.05em;
+}
+
+.featured-card-link-image {
+  display: block;
+  width: 1.3em;
+  height: 1.3em;
+  margin: 0 0.1em;
+  padding: 1px;
+  border-radius: 3px;
+  /* White chip keeps dark-on-transparent logos readable in dark mode. */
+  background: #fff;
+  object-fit: contain;
+}
+
+.featured-card-link + .featured-card-link {
+  margin-top: 0;
 }
 
 .featured-card-link:hover span:first-child {
